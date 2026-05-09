@@ -1,0 +1,20 @@
+# Binary
+/dhtcrawler
+/dhtcrawler.exe
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+
+# Saved torrent files
+/torrents/
+
+# Logs
+*.log
+/log/
+
+# Editor
+.vscode/
+.idea/
+*.swp
