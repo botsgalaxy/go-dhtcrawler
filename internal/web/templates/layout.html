@@ -1,0 +1,62 @@
+{{define "layout"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} — dhtcrawler</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  max-width: 900px; margin: 0 auto; padding: 1rem;
+  color: #222; background: #fafafa;
+}
+header { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+  border-bottom: 1px solid #ddd; padding-bottom: .5rem; margin-bottom: 1rem; }
+header a { color: #555; text-decoration: none; }
+header a:hover { color: #000; }
+h1 { font-size: 1.4rem; margin: 0; }
+form { margin: 0; flex: 1; min-width: 200px; }
+input[type=search] { width: 100%; padding: .5rem; font-size: 1rem;
+  border: 1px solid #ccc; border-radius: 4px; }
+.result { padding: .75rem 0; border-bottom: 1px solid #eee; }
+.result h3 { margin: 0 0 .25rem; font-size: 1rem; }
+.result h3 a { color: #1a5fb4; text-decoration: none; word-break: break-all; }
+.result h3 a:hover { text-decoration: underline; }
+.meta { color: #666; font-size: .85rem; }
+.meta b { color: #222; font-weight: 600; }
+.files { margin: .25rem 0 0; padding-left: 1.5rem; color: #555; font-size: .85rem; }
+.files li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.actions { margin-top: .25rem; }
+.actions a { display: inline-block; margin-right: .75rem; font-size: .85rem; }
+.empty { padding: 2rem; text-align: center; color: #888; }
+.stats { background: #fff; border: 1px solid #ddd; border-radius: 4px;
+  padding: .75rem 1rem; margin-bottom: 1rem; font-size: .9rem;
+  display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.stats span { white-space: nowrap; }
+.pagination { padding: 1rem 0; text-align: center; }
+.pagination a, .pagination span {
+  display: inline-block; padding: .25rem .5rem; margin: 0 2px;
+  color: #1a5fb4; text-decoration: none; }
+.pagination .current { color: #222; font-weight: bold; }
+footer { color: #888; font-size: .8rem; margin-top: 2rem; padding-top: 1rem;
+  border-top: 1px solid #eee; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/">dhtcrawler</a></h1>
+  <form action="/search" method="get">
+    <input type="search" name="q" value="{{.Query}}" placeholder="Search torrents..." autofocus>
+  </form>
+  <a href="/recent">Recent</a>
+  <a href="/top">Top</a>
+  <a href="/stats">Stats</a>
+</header>
+{{template "body" .}}
+<footer>
+  <a href="https://github.com/botsgalaxy/go-dhtcrawler">go-dhtcrawler</a>
+</footer>
+</body>
+</html>
+{{end}}

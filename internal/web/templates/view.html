@@ -1,0 +1,27 @@
+{{define "body"}}
+{{with .Torrent}}
+<div class="result">
+  <h3>{{.Name}}</h3>
+  <div class="meta">
+    <span>{{formatSize .Length}}</span> ·
+    <span>{{.FileCount}} file{{if ne .FileCount 1}}s{{end}}</span> ·
+    <span>seen {{.Announce}}×</span> ·
+    <span>added {{formatTime .CreatedAt}}</span>
+  </div>
+  <div class="meta" style="margin-top:.25rem">
+    <code style="font-size: .8rem; color: #888;">{{.InfoHash}}</code>
+  </div>
+  <div class="actions">
+    <a href="magnet:?xt=urn:btih:{{.InfoHash}}&amp;dn={{urlquery .Name}}">⬇ magnet link</a>
+  </div>
+  {{if .Files}}
+  <h4 style="margin-top:1rem">Files</h4>
+  <ul class="files">
+    {{range .Files}}<li>{{.Path}} <span style="color:#999">({{formatSize .Length}})</span></li>{{end}}
+  </ul>
+  {{end}}
+</div>
+{{else}}
+<div class="empty">Not found.</div>
+{{end}}
+{{end}}

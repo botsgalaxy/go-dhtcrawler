@@ -1,0 +1,49 @@
+{{define "body"}}
+{{if .Stats}}
+<div class="stats">
+  <span><b>{{formatN .Stats.Torrents}}</b> torrents</span>
+  <span>{{formatN .Stats.PendingHash}} pending</span>
+  <span>{{formatN .Stats.ResolvedHash}} resolved</span>
+  <span>{{formatN .Stats.FailedHash}} failed</span>
+</div>
+{{end}}
+
+{{if .Heading}}<h2>{{.Heading}}</h2>{{end}}
+
+{{if .Total}}<p class="meta">{{formatN .Total}} results{{if .Query}} for <b>{{.Query}}</b>{{end}}</p>{{end}}
+
+{{if not .Results}}
+  {{if not .HideEmpty}}
+  <div class="empty">
+    {{if .Query}}No results for "{{.Query}}".{{else}}No torrents yet. Crawler is collecting&mdash;refresh in a bit.{{end}}
+  </div>
+  {{end}}
+{{else}}
+  {{range .Results}}
+  <div class="result">
+    <h3><a href="/view/{{.InfoHash}}">{{.Name}}</a></h3>
+    <div class="meta">
+      <span>{{formatSize .Length}}</span> ·
+      <span>{{.FileCount}} file{{if ne .FileCount 1}}s{{end}}</span> ·
+      <span>seen {{.Announce}}×</span> ·
+      <span>{{formatTime .CreatedAt}}</span>
+    </div>
+    <div class="actions">
+      <a href="magnet:?xt=urn:btih:{{.InfoHash}}&amp;dn={{urlquery .Name}}">⬇ magnet</a>
+      <a href="/view/{{.InfoHash}}">details</a>
+    </div>
+  </div>
+  {{end}}
+
+  {{if .Pagination}}
+  <div class="pagination">
+    {{if .Pagination.HasPrev}}<a href="?q={{urlquery .Query}}&p={{.Pagination.Prev}}">‹ prev</a>{{end}}
+    {{range .Pagination.Pages}}
+      {{if .Current}}<span class="current">{{.Num}}</span>
+      {{else}}<a href="?q={{urlquery $.Query}}&p={{.P}}">{{.Num}}</a>{{end}}
+    {{end}}
+    {{if .Pagination.HasNext}}<a href="?q={{urlquery .Query}}&p={{.Pagination.Next}}">next ›</a>{{end}}
+  </div>
+  {{end}}
+{{end}}
+{{end}}
