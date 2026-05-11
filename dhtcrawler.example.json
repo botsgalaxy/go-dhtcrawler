@@ -1,0 +1,12 @@
+{
+  "dht_listen_addr": "0.0.0.0:6881",
+  "dht_find_node_rate": 200,
+  "dht_queue_size": 10000,
+  "meta_workers": 20,
+  "meta_max_tries": 5,
+  "meta_retry_hours": 6,
+  "meta_timeout_secs": 15,
+  "http_listen_addr": "127.0.0.1:8000",
+  "db_path": "dhtcrawler.db",
+  "torrent_dir": ""
+}
